@@ -1,3 +1,14 @@
 <resources>
     <string name="app_name">Campus</string>
+    <string name="location_tbd">Lieu à confirmer</string>
+    <string name="event_full">Complet</string>
+    <string name="book">Réserver</string>
+    <string name="no_description">Aucune description</string>
+    <plurals name="places_count">
+        <item quantity="one">%d place disponible</item>
+        <item quantity="other">%d places disponibles</item>
+    </plurals>
+    <string name="header_event">Event : %1$s</string>
+    <string name="header_category">Category : %1$s</string>
+    <string name="header_location">Location : %1$s</string>
 </resources>

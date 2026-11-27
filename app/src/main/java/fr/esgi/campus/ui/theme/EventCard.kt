@@ -19,9 +19,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.colorspace.ColorModel
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
+import fr.esgi.campus.R
 import fr.esgi.campus.data.Event
 
 val tag = "CAMPUS"
@@ -36,17 +40,19 @@ fun EventCard(event: Event, onClick: () -> Unit, onBook: () -> Unit, modifier: M
                 Text(text = event.title, modifier = Modifier.weight(1f))
                 Text(event.category)
             }
-            Text(event.location ?: "Lieu à confirmer")
+            Text(event.location ?: stringResource(R.string.location_tbd))
             Spacer(modifier = Modifier.height(12.dp))
-            if (event.capacity == 0) Text("Complet")
+            if (event.capacity == 0) Text(stringResource(R.string.event_full))
+            else Text(pluralStringResource(R.plurals.places_count, event.capacity, event.capacity))
             Button(onClick = onBook, enabled = event.capacity >0,
                 modifier = Modifier.align(Alignment.End)
-            ){ Text("Réserver")}
+            ){ Text(stringResource(R.string.book))}
         }
     }
 }
 
 @Preview
+@PreviewLightDark
 @Composable
 private fun EventCardPreview(){
     CampusTheme {

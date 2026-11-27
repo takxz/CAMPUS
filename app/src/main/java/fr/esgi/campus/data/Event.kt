@@ -6,4 +6,5 @@ data class Event (
     val category: String,
     val location: String?,
     val capacity: Int,
+    val description: String = "",
 )

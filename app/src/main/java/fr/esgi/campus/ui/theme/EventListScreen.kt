@@ -12,8 +12,13 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.PreviewFontScale
+import androidx.compose.ui.tooling.preview.PreviewLightDark
+import androidx.compose.ui.tooling.preview.PreviewScreenSizes
 import androidx.compose.ui.unit.dp
+import fr.esgi.campus.R
 import fr.esgi.campus.data.Event
 
 
@@ -22,7 +27,7 @@ import fr.esgi.campus.data.Event
 fun EventListScreen(events: List<Event>) {
     Scaffold(
         topBar = {
-            TopAppBar(title = { Text("Campus") })
+            TopAppBar(title = { Text(stringResource(R.string.app_name)) })
         }
     ) { innerPadding ->
         LazyColumn(contentPadding = innerPadding, verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -43,6 +48,9 @@ fun EventListScreen(events: List<Event>) {
 }
 
 @Preview
+@PreviewLightDark
+@PreviewFontScale
+@PreviewScreenSizes
 @Composable
 fun EventListScreenPreview(){
     EventListScreen(listEventTest)
