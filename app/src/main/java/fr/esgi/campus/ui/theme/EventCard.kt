@@ -27,13 +27,8 @@ import fr.esgi.campus.data.Event
 val tag = "CAMPUS"
 
 @Composable
-fun EventCard(event: Event, onClick: () -> Unit, modifier: Modifier = Modifier){
-    Card(onClick = onClick,
-        modifier = modifier,
-        colors = CardDefaults.cardColors(
-        containerColor = Color(0xFFE1BEE7),
-        contentColor = Color.Black
-    )) {
+fun EventCard(event: Event, onClick: () -> Unit, onBook: () -> Unit, modifier: Modifier = Modifier){
+    Card(onClick = onClick, modifier = modifier) {
         Column(modifier = Modifier.padding(16.dp)) {
             Row(modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -43,10 +38,10 @@ fun EventCard(event: Event, onClick: () -> Unit, modifier: Modifier = Modifier){
             }
             Text(event.location ?: "Lieu à confirmer")
             Spacer(modifier = Modifier.height(12.dp))
-            TextButton(
-                onClick = onClick,
+            if (event.capacity == 0) Text("Complet")
+            Button(onClick = onBook, enabled = event.capacity >0,
                 modifier = Modifier.align(Alignment.End)
-            ) { Text("Voir") }
+            ){ Text("Réserver")}
         }
     }
 }
@@ -55,8 +50,7 @@ fun EventCard(event: Event, onClick: () -> Unit, modifier: Modifier = Modifier){
 @Composable
 private fun EventCardPreview(){
     CampusTheme {
-        EventCard(listEvent[0], onClick = { Log.d(tag, "Event card opened")}, modifier = Modifier.fillMaxWidth())
-        EventCard(listEvent[1], onClick = { Log.d(tag, "Event card opened")}, modifier = Modifier.fillMaxWidth())
+        EventCard(listEvent[1], onClick = { Log.d(tag, "Event card opened")}, onBook = {}, modifier = Modifier.fillMaxWidth())
     }
 }
 
